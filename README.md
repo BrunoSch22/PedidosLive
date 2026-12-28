@@ -100,5 +100,3 @@ Para las pruebas de interfaz, si tenés Node.js instalado, ejecutá `node test_u
 ## Limitaciones
 
 TikTokLive es una integración no oficial y puede dejar de funcionar si TikTok cambia su servicio o restringe conexiones. La disponibilidad depende del LIVE y de la red. El reconocimiento puede cometer errores, especialmente con títulos desconocidos, abreviaturas o varios pedidos en un comentario. La revisión manual permite corregirlos.
-
-Los datos de sesiones y las claves locales quedan fuera del repositorio. Revisá el contenido antes de compartir capturas o exportaciones del panel.
