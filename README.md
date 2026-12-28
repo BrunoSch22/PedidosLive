@@ -2,6 +2,10 @@
 
 Panel local para gestionar pedidos musicales durante un TikTok LIVE. Recibe comentarios públicos, identifica solicitudes de canciones o artistas y organiza una cola que el músico puede gestionar mientras toca.
 
+## Qué problema resuelve
+
+Durante una transmisión de guitarra es difícil leer el chat y recordar quién pidió cada tema. Pedidos LIVE reúne las solicitudes en una lista que se puede seguir y actualizar mientras se toca.
+
 ## Qué hace
 
 - Conecta con un LIVE de TikTok mediante la biblioteca no oficial TikTokLive.
@@ -10,6 +14,28 @@ Panel local para gestionar pedidos musicales durante un TikTok LIVE. Recibe come
 - Permite agregar pedidos manualmente, revisar casos ambiguos y marcar pedidos como tocados o descartados.
 - Ofrece un overlay local para una fuente de navegador y búsquedas de canciones o artistas en CustomsForge.
 - Integra Gemini de forma opcional para revisar comentarios ambiguos. El detector local sigue funcionando sin IA.
+
+## Cómo funciona
+
+1. TikTokLive recibe los comentarios del LIVE y la app los guarda localmente durante la sesión.
+2. El detector aplica reglas y compara títulos y alias para distinguir pedidos, charla y casos que necesitan revisión.
+3. Los pedidos se agrupan por canción o artista y se cuentan por persona. Los casos ambiguos quedan en **Por revisar**.
+4. Si Gemini está habilitado, la app envía automáticamente candidatos en lotes para clasificarlos. Según la respuesta, suma el pedido, descarta la charla o mantiene la duda para revisión manual.
+5. El panel y el overlay muestran la lista. El músico puede marcar pedidos como tocados, descartarlos o agregar uno manualmente.
+
+## Demo rápida
+
+Sin conectarte a TikTok ni configurar Gemini, abrí el panel y desplegá **Herramientas y correcciones → Probar un comentario**. Procesá estos ejemplos ficticios, usando personas de prueba distintas cuando corresponda.
+
+| Comentario | Resultado esperado con el detector local |
+| --- | --- |
+| `tocá Gravity de John Mayer` | Pedido de canción y artista en pendientes. |
+| `Gravity` | Con el pedido anterior reconocido, se agrupa y suma otra persona al contador. |
+| `uno de la banda Airbag` | Candidato por artista para revisar. Al sumarlo, el título puede quedar vacío. |
+| `Gary Moore` | Caso ambiguo para revisar. |
+| `por fa` | Charla ignorada por el detector. |
+
+Probá **Tocada**, **Descartar** y **+ Agregar pedido** para explorar las categorías. Esta prueba modifica la sesión local de prueba. Podés iniciar una nueva desde las herramientas cuando termines.
 
 ## Cómo ejecutarlo en Windows
 
@@ -41,6 +67,23 @@ flowchart LR
 ```
 
 El backend está escrito en Python y sirve la interfaz HTML, CSS y JavaScript desde el equipo local. SQLite guarda las sesiones en la carpeta `datos/`, creada al ejecutar la app. Las correcciones y alias son opcionales y se pueden editar desde el panel.
+
+## Tecnologías
+
+| Componente | Uso |
+| --- | --- |
+| Python | Lógica de clasificación, servidor HTTP local y conexión con servicios. |
+| TikTokLive | Lectura de eventos y comentarios de TikTok LIVE. |
+| SQLite | Persistencia de sesiones, comentarios y pedidos. |
+| HTML, CSS y JavaScript | Panel web y overlay para la transmisión. |
+| API de Gemini | Clasificación opcional de candidatos mediante solicitudes HTTP. |
+| pystray y Pillow | Icono y menú de la bandeja de Windows. |
+
+## Proceso y participación
+
+Definí el comportamiento del panel y los criterios para reconocer pedidos. Usé comentarios de transmisiones reales para iterar sobre los filtros, identificar falsos positivos y recuperar solicitudes que quedaban sin detectar. Esa experiencia motivó incorporar un camino opcional de clasificación con Gemini en tiempo real, manteniendo el detector local y la revisión manual.
+
+El código se desarrolló con asistencia de IA. La definición de requisitos, las pruebas durante los LIVE y las decisiones de mejora estuvieron a mi cargo. El repositorio no incluye comentarios ni datos personales de esas transmisiones.
 
 ## Desarrollo y pruebas
 
